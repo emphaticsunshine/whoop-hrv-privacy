@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — WHOOP HRV Sync</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0f0e;
+      --surface: #131715;
+      --border: #1e2420;
+      --accent: #c8f57a;
+      --accent-dim: #8aab4a;
+      --text: #e8ede9;
+      --text-muted: #7a8c7d;
+      --text-faint: #3d4e3f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Subtle noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    /* Header */
+    header {
+      margin-bottom: 72px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(200, 245, 122, 0.08);
+      border: 1px solid rgba(200, 245, 122, 0.2);
+      padding: 4px 12px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .meta {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .meta span {
+      color: var(--text-faint);
+      margin: 0 8px;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.15s; }
+    section:nth-child(3) { animation-delay: 0.2s; }
+    section:nth-child(4) { animation-delay: 0.25s; }
+    section:nth-child(5) { animation-delay: 0.3s; }
+    section:nth-child(6) { animation-delay: 0.35s; }
+    section:nth-child(7) { animation-delay: 0.4s; }
+    section:nth-child(8) { animation-delay: 0.45s; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent-dim);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: #b8c9ba;
+      margin-bottom: 12px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      margin: 12px 0;
+    }
+
+    ul li {
+      font-size: 0.95rem;
+      color: #b8c9ba;
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* Highlight box */
+    .highlight-box {
+      background: rgba(200, 245, 122, 0.04);
+      border: 1px solid rgba(200, 245, 122, 0.15);
+      border-left: 3px solid var(--accent);
+      padding: 20px 24px;
+      border-radius: 0 4px 4px 0;
+      margin: 16px 0;
+    }
+
+    .highlight-box p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .highlight-box strong {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Contact */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 24px 28px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(200, 245, 122, 0.08);
+      border: 1px solid rgba(200, 245, 122, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .contact-card p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .contact-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--border), transparent);
+      margin: 52px 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer p {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-faint);
+      margin: 0;
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <div class="tag">Personal Project</div>
+      <h1>Privacy Policy<br /><em>WHOOP HRV Sync</em></h1>
+      <p class="meta">
+        Effective date: June 3, 2025
+        <span>·</span>
+        Last updated: June 3, 2025
+        <span>·</span>
+        v1.0
+      </p>
+    </header>
+
+    <section>
+      <div class="section-number">00 — Overview</div>
+      <h2>About This Application</h2>
+      <p>WHOOP HRV Sync is a personal-use application that retrieves heart rate variability (HRV) and recovery data from the WHOOP API and writes it to Apple Health for use in third-party health applications such as Bevel.</p>
+      <div class="highlight-box">
+        <p><strong>Personal use only.</strong> This application is not a commercial product, is not distributed to the public, and is operated solely by the individual developer for their own health tracking purposes.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-number">01 — Data Collected</div>
+      <h2>What Data We Access</h2>
+      <p>This application requests access to the following data from your WHOOP account via the official WHOOP Developer API:</p>
+      <ul>
+        <li>Heart Rate Variability (HRV) — nightly recovery measurement</li>
+        <li>Resting Heart Rate (RHR)</li>
+        <li>Recovery Score</li>
+        <li>Sleep duration and sleep stage data</li>
+        <li>Strain Score</li>
+        <li>Respiratory Rate</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-number">02 — Purpose</div>
+      <h2>How This Data Is Used</h2>
+      <p>Data retrieved from WHOOP is used exclusively to:</p>
+      <ul>
+        <li>Write HRV and recovery metrics to Apple Health (HealthKit)</li>
+        <li>Enable downstream apps (e.g. Bevel) to access recovery data</li>
+        <li>Support personal health and wellness monitoring</li>
+      </ul>
+      <p>Data is never used for advertising, analytics, profiling, or any purpose beyond the personal health tracking described above.</p>
+    </section>
+
+    <section>
+      <div class="section-number">03 — Storage & Retention</div>
+      <h2>How Data Is Stored</h2>
+      <p>This application does not operate a server or cloud database. All data processing occurs locally on the developer's personal device.</p>
+      <ul>
+        <li>OAuth tokens are stored locally in environment variables or a local config file</li>
+        <li>HRV and recovery data is passed transiently to Apple Health and not persisted elsewhere</li>
+        <li>No data is transmitted to or stored on any third-party server controlled by this application</li>
+      </ul>
+      <div class="highlight-box">
+        <p><strong>No cloud storage.</strong> Your health data stays on your device and within the Apple Health ecosystem. It is not uploaded, stored, or backed up by this application.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-number">04 — Sharing</div>
+      <h2>Data Sharing & Third Parties</h2>
+      <p>Data accessed through this application is <strong>not sold, shared, rented, or disclosed</strong> to any third party for any purpose.</p>
+      <p>The only data movement is from the WHOOP API to Apple Health on your own device — a one-way, local transfer initiated by you.</p>
+    </section>
+
+    <section>
+      <div class="section-number">05 — Security</div>
+      <h2>Security Practices</h2>
+      <ul>
+        <li>WHOOP authentication uses the official OAuth 2.0 protocol</li>
+        <li>Access tokens and refresh tokens are stored locally and never logged or transmitted</li>
+        <li>API credentials (Client ID and Secret) are stored in environment variables, not hardcoded</li>
+        <li>All communication with the WHOOP API is over HTTPS</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-number">06 — Your Rights</div>
+      <h2>Data Access & Deletion</h2>
+      <p>As this is a personal-use application operated by a single individual for their own data, all WHOOP data access can be revoked at any time by:</p>
+      <ul>
+        <li>Disconnecting the app in the WHOOP Developer Dashboard</li>
+        <li>Revoking Apple Health permissions in iOS Settings → Health → Data Access & Devices</li>
+        <li>Deleting local OAuth tokens and environment variables</li>
+      </ul>
+      <p>For any questions or requests regarding data, contact the developer directly.</p>
+    </section>
+
+    <section>
+      <div class="section-number">07 — Contact</div>
+      <h2>Contact Information</h2>
+      <div class="contact-card">
+        <div class="contact-icon">✉</div>
+        <div>
+          <p>For questions, concerns, or data requests related to this application:</p>
+          <a href="mailto:your@email.com">your@email.com</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <footer>
+      <p><span class="footer-dot"></span>WHOOP HRV Sync — Personal Use</p>
+      <p>Not affiliated with WHOOP, Inc. or Apple Inc.</p>
+    </footer>
+
+  </div>
+</body>
+</html>
